@@ -1,0 +1,106 @@
+{
+  "name": "Booking Reminders · Dispatch due jobs",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "0039a9cf-b132-4e88-a3f5-552e485b5945",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 5
+            }
+          ]
+        }
+      },
+      "id": "4d6a2259-88f6-4c02-8476-8b7b6ce57156",
+      "name": "Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "method": "POST",
+        "url": "http://web:8080/api/admin/dispatch",
+        "options": {
+          "timeout": 10000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      },
+      "id": "2d28c169-7312-4959-ac08-30d339645125",
+      "name": "Booking Reminders API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        250,
+        90
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Setup\nUse an HTTP Header Auth credential with Authorization and the scoped bearer token. Change the API origin if n8n runs outside the Compose network. The API enqueues a Redis task. PostgreSQL owns delivery claims and retry state.",
+        "width": 410,
+        "height": 220
+      },
+      "id": "3ac96d3c-50eb-41c1-8b3c-e3bf8e771105",
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        470,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Booking Reminders API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule": {
+      "main": [
+        [
+          {
+            "node": "Booking Reminders API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/New_York"
+  },
+  "active": false,
+  "pinData": {},
+  "tags": []
+}
