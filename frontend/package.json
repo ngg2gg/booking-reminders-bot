@@ -9,7 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource-variable/dm-sans": "5.2.8",
+    "@fontsource-variable/dm-sans": "5.3.1",
     "@fontsource-variable/manrope": "5.2.8",
     "lucide-react": "0.511.0",
     "react": "19.1.0",
