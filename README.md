@@ -1,10 +1,14 @@
 # Booking Reminders Bot
 
+**[Open live demo](https://ngg2gg.github.io/booking-reminders-bot/)** · [Try booking an appointment](https://ngg2gg.github.io/booking-reminders-bot/?page=book)
+
+The public demo uses your browser’s timezone and saves sample bookings in this browser. Messages and calendar updates are simulated. Use Docker Compose below to run the full API, database and background workers.
+
 **Slotwise is an appointment booking and reminder platform for salons, clinics, and tutors.** Clients can book, confirm, cancel, or reschedule from a private link. Staff get a weekly calendar, booking analytics, a service catalogue, and a delivery log.
 
 ![Slotwise dashboard with booking, revenue, customer and cancellation metrics](docs/screenshots/dashboard.jpg)
 
-## Run the demo
+## Run the full stack locally
 
 Install Docker with the Compose plugin. From the project root, run:
 

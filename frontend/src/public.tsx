@@ -1,3 +1,4 @@
+import { pageUrl, preview, calendarDate } from "./api";
 import { useEffect, useState, type FormEvent } from "react";
 import { ArrowLeft, ArrowRight, CalendarDays, Check, Clock3, Globe2, Send } from "lucide-react";
 import { api, authorized, currency, shiftDate, timeLabel, type Booking, type Config, type Service } from "./api";
@@ -41,14 +42,18 @@ export function SlotPicker({ config, day, changeDay, start, changeStart, endpoin
 export function PublicShell({ config, children }: { config: Config; children: React.ReactNode }) {
   return <div className="public-shell"><header className="public-header"><Brand />
     <div className="flex items-center gap-4">{config.demo && <span className="mode-pill"><i />Demo mode</span>}
-      <a className="button subtle" href="/"><ArrowLeft size={15} /> Admin dashboard</a></div>
+      <a className="button subtle" href={pageUrl("")}><ArrowLeft size={15} /> Admin dashboard</a></div>
   </header>{children}</div>;
 }
 
 export function Book({ config }: { config: Config }) {
   const [services, setServices] = useState<Service[]>([]);
   const [selected, setSelected] = useState<Service | null>(null);
-  const [day, setDay] = useState(config.today);
+  const [day, setDay] = useState(() => {
+    if (!preview) return config.today;
+    const day = shiftDate(config.today, 2);
+    return calendarDate(day).getUTCDay() === 0 ? shiftDate(day, 1) : day;
+  });
   const [start, setStart] = useState("");
   const [whatsapp, setWhatsapp] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -67,7 +72,7 @@ export function Book({ config }: { config: Config }) {
         service_id: selected.id, starts_at: start, customer_name: form.get("name"), email: form.get("email"),
         phone: form.get("phone") || null, whatsapp_opt_in: whatsapp, telegram_opt_in: form.get("telegram") === "on",
       }) });
-      window.location.assign(`/manage#${booking.token}`);
+      window.location.assign(pageUrl("manage") + "#" + booking.token);
     } catch (failure) {
       setError(readError(failure)); setBusy(false);
     }
@@ -76,7 +81,7 @@ export function Book({ config }: { config: Config }) {
     <section className="public-hero">
       <span className="hero-label"><CalendarDays size={15} />{config.business_name}</span>
       <h1>Book an appointment</h1>
-      <p>Choose a service and time that work for you.</p>
+      <p>{preview ? "Use sample details. Bookings stay in this browser and messages are simulated." : "Choose a service and time that work for you."}</p>
     </section>
     <ErrorMessage message={!selected ? error : ""} />
     <div className="public-grid">
@@ -176,7 +181,7 @@ export function Manage({ config }: { config: Config }) {
   }, [token]);
   return <PublicShell config={config}><main className="manage-main">
     <div className="public-hero"><span className="hero-label"><CalendarDays size={15} />{config.business_name}</span>
-      <h1>Your appointment</h1><p>Keep this private link to manage your booking.</p></div>
+      <h1>Your appointment</h1><p>{preview ? "This demo link works in this browser only." : "Keep this private link to manage your booking."}</p></div>
     <section className="card booking-panel"><ErrorMessage message={error} />
       {booking ? <>
         <BookingDetails booking={booking} config={config} />
@@ -187,7 +192,7 @@ export function Manage({ config }: { config: Config }) {
             try { await navigator.clipboard.writeText(window.location.href); setCopied(true); }
             catch { setError("Copy the private link from your browser address bar."); }
           }}>{copied ? "Link copied" : "Copy private link"}</button>
-          <a className="button subtle" href="/book">Book another</a>
+          <a className="button subtle" href={pageUrl("book")}>Book another</a>
         </div>
       </> : !error && <p className="muted" role="status">Loading your appointment…</p>}
     </section>

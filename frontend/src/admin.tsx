@@ -1,3 +1,4 @@
+import { pageUrl } from "./api";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import {
   ArrowLeft, ArrowRight, Bell, CalendarDays, Clock3,
@@ -36,7 +37,7 @@ export function Admin({ config }: { config: Config }) {
   if (!token) return <main className="login"><div className="card booking-panel"><Brand /><h1>Admin access</h1>
     <form onSubmit={login}><label className="field">Access token<input type="password" name="token" autoComplete="current-password" required /></label>
       <ErrorMessage message={loginError} /><button className="button primary">Sign in <ArrowRight size={16} /></button></form>
-    <a className="text-link" href="/book">Open booking page</a></div></main>;
+    <a className="text-link" href={pageUrl("book")}>Open booking page</a></div></main>;
   return <div className="dashboard">
     <aside className="sidebar"><Brand /><div className="workspace"><span className="workspace-avatar">{initials(config.business_name)}</span>
       <div><strong>{config.business_name}</strong><small>Business workspace</small></div></div>
@@ -44,7 +45,7 @@ export function Admin({ config }: { config: Config }) {
         aria-current={page === name ? "page" : undefined} className={page === name ? "nav-link current" : "nav-link"}
         aria-label={name} onClick={() => setPage(name)}><Icon size={19} /><span>{name}</span></button>)}</nav>
       <div className="sidebar-bottom">
-        <a className="nav-link" href="/book" aria-label="Public booking page"><ExternalLink size={18} /><span>Public booking page</span></a>
+        <a className="nav-link" href={pageUrl("book")} aria-label="Public booking page"><ExternalLink size={18} /><span>Public booking page</span></a>
         {!config.demo && <button className="nav-link" aria-label="Sign out" onClick={() => setToken("")}><LogOut size={18} /><span>Sign out</span></button>}
         <div className="account"><span className="avatar avatar-0"><Settings2 size={17} /></span>
           <div><strong>Studio admin</strong><small>Workspace owner</small></div></div>
@@ -53,7 +54,7 @@ export function Admin({ config }: { config: Config }) {
     <div className="workspace-main">
       <header className="topbar"><strong>{page}</strong><div className="topbar-actions">
         {config.demo && <span className="mode-pill"><i />Demo mode</span>}
-        <a className="button primary" href="/book"><Plus size={17} /><span>New booking</span></a>
+        <a className="button primary" href={pageUrl("book")}><Plus size={17} /><span>New booking</span></a>
       </div></header>
       <main className="main-content">
         {page === "Overview" && <OverviewPage config={config} token={token} revision={revision} open={setSelected} showBookings={() => setPage("Appointments")} />}
@@ -96,7 +97,7 @@ function OverviewPage({ config, token, revision, open, showBookings }: CalendarP
       <div className="hero-copy"><span className="hero-label"><CalendarDays size={14} />{dateLabel(config.today, { weekday: "long", month: "long", day: "numeric" })}</span>
         <h1>Welcome to {config.business_name}</h1>
         <p>Manage your appointments and keep clients in the loop.</p></div>
-      <a className="button hero-button" href="/book">Open booking page <ExternalLink size={15} /></a>
+      <a className="button hero-button" href={pageUrl("book")}>Open booking page <ExternalLink size={15} /></a>
     </section>
     <ErrorMessage message={error} />
     {metrics ? <Overview metrics={metrics} upcoming={upcoming} config={config} days={days} setDays={setDays}

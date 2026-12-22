@@ -1,9 +1,10 @@
+import { pageUrl } from "./api";
 import { useEffect, useRef, type ReactNode } from "react";
 import { CalendarCheck2, CalendarDays, X } from "lucide-react";
 import { dateLabel, timeLabel, type Booking } from "./api";
 
 export function Brand() {
-  return <a className="brand" href="/" aria-label="Slotwise home">
+  return <a className="brand" href={pageUrl("")} aria-label="Slotwise home">
     <span className="brand-icon"><CalendarCheck2 size={20} strokeWidth={2.4} /></span>
     <span>slotwise<span className="brand-dot">.</span></span>
   </a>;

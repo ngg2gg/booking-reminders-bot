@@ -1,0 +1,85 @@
+{
+  "services": [
+    {
+      "id": "signature-cut",
+      "name": "Signature haircut",
+      "category": "Hair",
+      "duration": 60,
+      "price_cents": 8500,
+      "resource": "Maya · Chair 01",
+      "color": "lavender",
+      "description": "A personalized cut, wash and finish with a stylist consultation.",
+      "active": true
+    },
+    {
+      "id": "balayage",
+      "name": "Balayage & gloss",
+      "category": "Color",
+      "duration": 120,
+      "price_cents": 22000,
+      "resource": "Maya · Chair 01",
+      "color": "rose",
+      "description": "Hand-painted highlights finished with a custom gloss and blowout.",
+      "active": true
+    },
+    {
+      "id": "facial",
+      "name": "Renewal facial",
+      "category": "Skincare",
+      "duration": 60,
+      "price_cents": 10500,
+      "resource": "Sofia · Treatment room",
+      "color": "mint",
+      "description": "A tailored facial with cleansing, gentle exfoliation and hydration.",
+      "active": true
+    },
+    {
+      "id": "brow",
+      "name": "Brow shaping",
+      "category": "Brows",
+      "duration": 30,
+      "price_cents": 4200,
+      "resource": "Sofia · Treatment room",
+      "color": "peach",
+      "description": "A brow consultation, precision shaping and finishing treatment.",
+      "active": true
+    },
+    {
+      "id": "blowout",
+      "name": "Blowout & styling",
+      "category": "Styling",
+      "duration": 45,
+      "price_cents": 5800,
+      "resource": "Eli · Chair 02",
+      "color": "blue",
+      "description": "A wash and professional blowout styled to suit the occasion.",
+      "active": true
+    }
+  ],
+  "clients": [
+    "Isabella Chen",
+    "Amelia Brooks",
+    "Nora Patel",
+    "Olivia Parker",
+    "Charlotte Reed",
+    "Mia Sullivan",
+    "Avery Mitchell",
+    "Harper Kim",
+    "Ella Santos",
+    "Sofia Bennett",
+    "Lily Nguyen",
+    "Grace Rivera",
+    "Zoe Williams",
+    "Camila Ortiz",
+    "Violet Foster",
+    "Clara Shah",
+    "Jade Morris",
+    "Ruby Lopez",
+    "Naomi Hughes",
+    "Ari Flores",
+    "Chloe Walsh",
+    "Eva Martin",
+    "Luna Garcia",
+    "Piper Hayes"
+  ]
+}

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "@fontsource-variable/dm-sans";
 import "@fontsource-variable/manrope";
-import { api, type Config } from "./api";
+import { api, preview, type Config } from "./api";
 import { Admin } from "./admin";
 import { Book, Manage } from "./public";
 import { Brand, ErrorMessage } from "./ui";
@@ -18,7 +18,8 @@ function App() {
     {error ? <ErrorMessage message={error} /> : <p className="muted" role="status">Loading Slotwise…</p>}
     {error && <button className="button subtle" onClick={() => window.location.reload()}>Try again</button>}
   </div></main>;
-  switch (window.location.pathname.replace(/\/$/, "")) {
+  const route = preview ? "/" + new URLSearchParams(location.search).get("page") : location.pathname;
+  switch (route.replace(/\/$/, "")) {
     case "/book": return <Book config={config} />;
     case "/manage": return <Manage config={config} />;
     default: return <Admin config={config} />;

@@ -1,3 +1,10 @@
+/// <reference types="vite/client" />
+export const preview = import.meta.env.MODE === "pages";
+export function pageUrl(page: string) {
+  if (!preview) return "/" + page;
+  return import.meta.env.BASE_URL + (page ? "?page=" + page : "");
+}
+
 export type Status = "pending" | "confirmed" | "completed" | "cancelled";
 export type Config = {
   business_name: string;
@@ -61,6 +68,10 @@ export type Job = {
 export type BookingList = { items: Booking[]; total: number };
 
 export async function api<T>(path: string, options: RequestInit = {}): Promise<T> {
+  if (preview) {
+    const { simulate } = await import("./preview");
+    return simulate(path, options) as T;
+  }
   const response = await fetch(`/api${path}`, {
     ...options,
     headers: { "Content-Type": "application/json", ...options.headers },
